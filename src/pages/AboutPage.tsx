@@ -85,6 +85,36 @@ export const AboutPage: React.FC = () => {
       name: 'Feature 14: Complete Cart & Checkout Prototype',
       status: 'Fully Functional Sandbox',
       desc: 'Full shopping bag with line item editing, coupon discount engine (LIMEFIRST, FASHION20), simulated payment options (UPI, Card, COD), order ID generation, and confetti celebration.'
+    },
+    {
+      name: 'Feature 15: Garment Comparison Tool (/compare)',
+      status: 'Fully Functional',
+      desc: 'Side-by-side spec comparison table for 2 to 4 garments analyzing fabric, fit, pattern, discount, occasion, and V-Mart store pickup availability with floating quick dock.'
+    },
+    {
+      name: 'Feature 16: Customer Account & Address Book Center (/account)',
+      status: 'Fully Functional',
+      desc: 'Complete account portal with editable profile information, multi-address book management (add, edit, delete, set default), order history shortcuts, and Style DNA calibration.'
+    },
+    {
+      name: 'Feature 17: Multi-Stage Order Tracking & Returns (/orders)',
+      status: 'Fully Functional',
+      desc: 'Comprehensive post-purchase tracking center with 5-stage timeline, order search & status filters, simulated cancellation, and 7-day doorstep size exchange / return request modals.'
+    },
+    {
+      name: 'Feature 18: 24/7 Help & Support Center (/help)',
+      status: 'Fully Functional',
+      desc: 'Instant search knowledge base with accordion FAQs categorized by Orders, Delivery, Returns, Sizes, and V-Mart Hubs, plus interactive concierge support ticket submission.'
+    },
+    {
+      name: 'Feature 19: 3-State Theme Engine (System / Light / Dark)',
+      status: 'Fully Functional',
+      desc: 'Intelligent color scheme engine supporting OS auto-detection (prefers-color-scheme listener), explicit light/dark overrides, persistent localStorage state, and smooth dark-mode styling across all UI surfaces.'
+    },
+    {
+      name: 'Feature 20: Preferences Center & Local Analytics Event Bus (/settings)',
+      status: 'Fully Functional',
+      desc: 'System preferences, Style DNA recalibration, accessibility toggles (reduced motion, large fonts), privacy controls, and local analytics event dispatching.'
     }
   ];
 
@@ -123,10 +153,10 @@ export const AboutPage: React.FC = () => {
 
       {/* Core Design Philosophy */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-zinc-900">
+        <h2 className="text-2xl font-serif font-bold text-zinc-900 dark:text-white">
           The Design Philosophy: Discovery Over Discount Fatigue
         </h2>
-        <div className="prose text-xs sm:text-sm text-zinc-600 leading-relaxed space-y-3">
+        <div className="prose text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed space-y-3">
           <p>
             Mainstream Indian fashion e-commerce platforms have largely become repetitive discount
             bazaars. Flashing timers, discount banners, and endless tabular grids trigger cognitive
@@ -147,11 +177,11 @@ export const AboutPage: React.FC = () => {
 
       {/* Complete Feature Verification Matrix */}
       <section className="space-y-6">
-        <div className="border-b border-zinc-200 pb-3">
-          <h2 className="text-2xl font-serif font-bold text-zinc-900">
+        <div className="border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <h2 className="text-2xl font-serif font-bold text-zinc-900 dark:text-white">
             Interactive Feature Verification Matrix
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
             Every feature described in the master design brief has been built, connected, and tested.
           </p>
         </div>
@@ -160,17 +190,17 @@ export const AboutPage: React.FC = () => {
           {featuresList.map((item, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-bold text-xs text-zinc-900">{item.name}</h4>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <h4 className="font-bold text-xs text-zinc-900 dark:text-white">{item.name}</h4>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                     {item.status}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-500">{item.desc}</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -178,7 +208,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Prototype Status & Ethical Boundaries */}
-      <section className="p-6 rounded-3xl bg-zinc-100 border border-zinc-200 text-xs text-zinc-600 space-y-3">
+      <section className="p-6 rounded-3xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-300 space-y-3">
         <h3 className="font-bold text-sm text-zinc-900 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-700" />
           <span>Independent Prototype Disclaimer & Ethical Scope</span>

@@ -1,3 +1,6 @@
+export type ThemeMode = 'system' | 'light' | 'dark';
+export type EffectiveTheme = 'light' | 'dark';
+
 export interface ProductColor {
   name: string;
   hex: string;
@@ -127,4 +130,89 @@ export interface OutfitLook {
   companionProducts: Product[];
   occasion: string;
   savingPercent: number;
+}
+
+export interface OrderTimelineStep {
+  stage: string;
+  label: string;
+  timestamp: string;
+  done: boolean;
+  current?: boolean;
+}
+
+export interface Order {
+  id: string;
+  date: string;
+  items: CartItem[];
+  subtotal: number;
+  discount: number;
+  deliveryCharge: number;
+  total: number;
+  status: 'placed' | 'confirmed' | 'packed' | 'shipped' | 'out_for_delivery' | 'delivered' | 'cancelled';
+  deliveryMode: 'home' | 'store';
+  deliveryAddress: {
+    fullName: string;
+    phone: string;
+    streetAddress: string;
+    city: string;
+    state: string;
+    pinCode: string;
+  };
+  pickupStoreName?: string;
+  paymentMethod: string;
+  trackingNumber: string;
+  estimatedDelivery: string;
+  timeline: OrderTimelineStep[];
+  returnStatus?: 'none' | 'requested' | 'approved' | 'completed';
+  returnReason?: string;
+}
+
+export interface UserAddress {
+  id: string;
+  fullName: string;
+  phone: string;
+  streetAddress: string;
+  city: string;
+  state: string;
+  pinCode: string;
+  isDefault: boolean;
+  type: 'home' | 'work' | 'other';
+}
+
+export interface UserProfile {
+  name: string;
+  email: string;
+  phone: string;
+  avatar: string;
+  memberSince: string;
+}
+
+export interface FAQItem {
+  id: string;
+  category: 'Orders' | 'Delivery' | 'Returns' | 'Payments' | 'Sizes' | 'Playlists' | 'V-Mart';
+  question: string;
+  answer: string;
+}
+
+export interface AccessibilitySettings {
+  reducedMotion: boolean;
+  highContrast: boolean;
+  fontSize: 'normal' | 'large';
+}
+
+export interface PrivacySettings {
+  publicPlaylists: boolean;
+  allowShareTracking: boolean;
+}
+
+export interface NotificationSettings {
+  promoAlerts: boolean;
+  orderUpdates: boolean;
+  stylistPicks: boolean;
+}
+
+export interface AnalyticsEvent {
+  name: string;
+  timestamp: string;
+  payload?: Record<string, any>;
 }

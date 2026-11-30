@@ -17,8 +17,17 @@ import { useShop } from '../context/ShopContext';
 import { STORES } from '../data/stores';
 
 export const CheckoutPage: React.FC = () => {
-  const { cart, cartSubtotal, deliveryCharge, discountAmount, finalTotal, clearCart, showToast } =
-    useShop();
+  const { 
+    cart, 
+    cartSubtotal, 
+    deliveryCharge, 
+    discountAmount, 
+    finalTotal, 
+    clearCart, 
+    showToast,
+    createOrder,
+    addresses
+  } = useShop();
   const navigate = useNavigate();
 
   // Form states
@@ -44,8 +53,29 @@ export const CheckoutPage: React.FC = () => {
 
     setIsProcessing(true);
 
+    const deliveryDate = new Date();
+    deliveryDate.setDate(deliveryDate.getDate() + 3);
+    const formattedDeliveryDate = deliveryDate.toLocaleDateString('en-IN', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric'
+    });
+
     setTimeout(() => {
-      const orderId = `LR-VM-${Math.floor(100000 + Math.random() * 900000)}`;
+      const orderId = createOrder({
+        items: cart,
+        subtotal: cartSubtotal,
+        discount: discountAmount,
+        deliveryCharge: deliveryCharge,
+        total: finalTotal,
+        status: 'confirmed',
+        deliveryMode: deliveryMode,
+        deliveryAddress: address,
+        pickupStoreName: deliveryMode === 'store' ? selectedStore : undefined,
+        paymentMethod: paymentMethod.toUpperCase(),
+        estimatedDelivery: formattedDeliveryDate
+      });
+
       setIsProcessing(false);
       setConfirmedOrderId(orderId);
       clearCart();
@@ -128,7 +158,14 @@ export const CheckoutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-4 flex justify-center gap-3">
+        <div className="pt-4 flex flex-wrap justify-center gap-3">
+          <Link
+            to={`/orders/${confirmedOrderId}`}
+            className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-colors shadow-sm flex items-center gap-1.5"
+          >
+            <Truck className="w-4 h-4" />
+            <span>Track Order Live</span>
+          </Link>
           <Link
             to="/women"
             className="px-6 py-3 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-emerald-700 transition-colors shadow-sm"
@@ -139,7 +176,7 @@ export const CheckoutPage: React.FC = () => {
             to="/playlists"
             className="px-6 py-3 rounded-xl bg-zinc-100 text-zinc-800 font-bold text-xs hover:bg-zinc-200 transition-colors"
           >
-            Browse Fashion Playlists
+            Browse Playlists
           </Link>
         </div>
       </div>

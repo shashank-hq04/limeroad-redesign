@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   Heart,
@@ -14,11 +14,17 @@ import {
   ArrowRight,
   Info,
   Ruler,
-  Share2
+  Share2,
+  Eye,
+  EyeOff,
+  Scale
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { ProductCard } from '../components/common/ProductCard';
 import { AddToPlaylistModal } from '../components/common/AddToPlaylistModal';
+import { SizeAssistantModal } from '../components/common/SizeAssistantModal';
+import { RecentlyViewedRail } from '../components/common/RecentlyViewedRail';
+import { ImageWithFallback } from '../components/common/ImageWithFallback';
 import { REAL_FIT_REVIEWS } from '../data/reviews';
 import { STORES } from '../data/stores';
 
@@ -31,7 +37,13 @@ export const ProductDetailPage: React.FC = () => {
     addToCart,
     isInWishlist,
     toggleWishlist,
-    showToast
+    showToast,
+    addRecentlyViewed,
+    isProductPriceHidden,
+    togglePriceReveal,
+    addToComparison,
+    removeFromComparison,
+    isCompared
   } = useShop();
 
   const product = getProductById(id || '');
@@ -42,19 +54,26 @@ export const ProductDetailPage: React.FC = () => {
   const [pinCode, setPinCode] = useState('');
   const [pinChecked, setPinChecked] = useState(false);
   const [showPlaylistModal, setShowPlaylistModal] = useState(false);
-  const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const [showSizeModal, setShowSizeModal] = useState(false);
   const [selectedStoreCheck, setSelectedStoreCheck] = useState<string>(STORES[0].name);
+
+  // Track recently viewed
+  useEffect(() => {
+    if (product?.id) {
+      addRecentlyViewed(product.id);
+    }
+  }, [product?.id]);
 
   if (!product) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="text-2xl font-bold text-zinc-900">Product Not Found</h2>
-        <p className="text-xs text-zinc-500">
+        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Product Not Found</h2>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
           The fashion item you are looking for may have been moved or archived.
         </p>
         <Link
           to="/women"
-          className="inline-block px-5 py-2.5 rounded-xl bg-zinc-900 text-white font-semibold text-xs"
+          className="inline-block px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold text-xs"
         >
           Return to Catalog
         </Link>
@@ -63,6 +82,8 @@ export const ProductDetailPage: React.FC = () => {
   }
 
   const isFavorited = isInWishlist(product.id);
+  const isItemCompared = isCompared(product.id);
+  const isPriceHidden = isProductPriceHidden(product.id);
   const activeSize = selectedSize || product.sizes[0] || 'M';
   const activeColor = selectedColor || product.colors[0]?.name || 'Standard';
 
@@ -89,16 +110,16 @@ export const ProductDetailPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
       {/* Breadcrumb */}
-      <nav className="text-xs text-zinc-400 flex items-center gap-1.5 flex-wrap">
-        <Link to="/" className="hover:text-zinc-700">
+      <nav className="text-xs text-zinc-400 dark:text-zinc-500 flex items-center gap-1.5 flex-wrap">
+        <Link to="/" className="hover:text-zinc-700 dark:hover:text-zinc-300">
           Home
         </Link>
         <span>/</span>
-        <Link to={`/category/${product.category}`} className="hover:text-zinc-700 capitalize">
+        <Link to={`/category/${product.category}`} className="hover:text-zinc-700 dark:hover:text-zinc-300 capitalize">
           {product.category}
         </Link>
         <span>/</span>
-        <span className="text-zinc-800 font-medium truncate max-w-xs">{product.name}</span>
+        <span className="text-zinc-800 dark:text-zinc-200 font-medium truncate max-w-xs">{product.name}</span>
       </nav>
 
       {/* Main PDP Grid */}
@@ -110,11 +131,12 @@ export const ProductDetailPage: React.FC = () => {
               <div
                 key={idx}
                 onClick={() => setActiveImageIndex(idx)}
-                className="relative aspect-3/4 rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/60 shadow-xs cursor-zoom-in group"
+                className="relative aspect-3/4 rounded-3xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-800 shadow-xs cursor-zoom-in group"
               >
-                <img
+                <ImageWithFallback
                   src={img}
                   alt={`${product.name} view ${idx + 1}`}
+                  fallbackCategory={product.category}
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -127,50 +149,97 @@ export const ProductDetailPage: React.FC = () => {
           {/* Brand & Title */}
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
                 {product.brand}
               </span>
-              <button
-                onClick={handleShare}
-                className="text-zinc-400 hover:text-zinc-700 p-1 flex items-center gap-1 text-xs"
-              >
-                <Share2 className="w-4 h-4" />
-                <span>Share</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    if (isItemCompared) removeFromComparison(product.id);
+                    else addToComparison(product.id);
+                  }}
+                  className={`text-xs px-2.5 py-1 rounded-lg border flex items-center gap-1 transition-colors ${
+                    isItemCompared
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                  }`}
+                  title="Compare specs with other items"
+                >
+                  <Scale className="w-3.5 h-3.5" />
+                  <span>{isItemCompared ? 'Compared' : 'Compare'}</span>
+                </button>
+                <button
+                  onClick={handleShare}
+                  className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-1 flex items-center gap-1 text-xs"
+                >
+                  <Share2 className="w-4 h-4" />
+                  <span>Share</span>
+                </button>
+              </div>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 mt-2 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 dark:text-white mt-2 leading-tight">
               {product.name}
             </h1>
 
             {/* Ratings & review link */}
             <div className="flex items-center gap-2 mt-2.5">
-              <div className="flex items-center gap-1 bg-amber-50 text-amber-900 border border-amber-200/60 px-2 py-0.5 rounded text-xs font-bold">
+              <div className="flex items-center gap-1 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800 px-2 py-0.5 rounded text-xs font-bold">
                 <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                 <span>{product.rating}</span>
               </div>
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 {product.reviewCount} Ratings • Verified Buyers
               </span>
             </div>
           </div>
 
-          {/* Pricing Box */}
-          <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-1">
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-extrabold text-zinc-900">₹{product.price}</span>
-              <span className="text-sm text-zinc-400 line-through">₹{product.originalPrice}</span>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                {product.discountPercent}% OFF
-              </span>
-            </div>
-            <p className="text-[11px] text-zinc-400">Inclusive of all GST and standard duties</p>
+          {/* Pricing Box (Supports Price Hide Mode) */}
+          <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-2">
+            {isPriceHidden ? (
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-400 tracking-wider block">
+                    Aesthetic First Mode
+                  </span>
+                  <span className="text-lg font-serif font-bold text-zinc-700 dark:text-zinc-300">
+                    Price Protected
+                  </span>
+                </div>
+                <button
+                  onClick={() => togglePriceReveal(product.id)}
+                  className="px-3 py-1.5 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 text-zinc-800 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Reveal Price</span>
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-baseline justify-between">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-3xl font-extrabold text-zinc-900 dark:text-white">₹{product.price}</span>
+                  <span className="text-sm text-zinc-400 line-through">₹{product.originalPrice}</span>
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded">
+                    {product.discountPercent}% OFF
+                  </span>
+                </div>
+                <button
+                  onClick={() => togglePriceReveal(product.id)}
+                  className="text-[11px] text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 flex items-center gap-1"
+                  title="Hide price again"
+                >
+                  <EyeOff className="w-3 h-3" />
+                  <span>Hide</span>
+                </button>
+              </div>
+            )}
+            <p className="text-[11px] text-zinc-400 dark:text-zinc-500">Inclusive of all GST and standard duties</p>
           </div>
 
           {/* Color Selection */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-zinc-900 block">
-              Color Tone: <span className="font-normal text-zinc-500">{activeColor}</span>
+            <label className="text-xs font-bold text-zinc-900 dark:text-zinc-200 block">
+              Color Tone: <span className="font-normal text-zinc-500 dark:text-zinc-400">{activeColor}</span>
             </label>
             <div className="flex gap-2.5">
               {product.colors.map((c) => (
@@ -179,8 +248,8 @@ export const ProductDetailPage: React.FC = () => {
                   onClick={() => setSelectedColor(c.name)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs transition-all ${
                     activeColor === c.name
-                      ? 'border-zinc-900 bg-zinc-900 text-white font-medium shadow-xs'
-                      : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'
+                      ? 'border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium shadow-xs'
+                      : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400'
                   }`}
                 >
                   <span
@@ -196,14 +265,14 @@ export const ProductDetailPage: React.FC = () => {
           {/* Size Selection */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-zinc-900">Select Size</label>
+              <label className="text-xs font-bold text-zinc-900 dark:text-zinc-200">Select Size</label>
               <button
                 type="button"
-                onClick={() => setShowSizeGuide(!showSizeGuide)}
-                className="text-xs text-emerald-700 font-semibold hover:underline flex items-center gap-1"
+                onClick={() => setShowSizeModal(true)}
+                className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold hover:underline flex items-center gap-1"
               >
                 <Ruler className="w-3.5 h-3.5" />
-                <span>Size & Fit Guide</span>
+                <span>Size & Fit Assistant</span>
               </button>
             </div>
 
@@ -215,23 +284,13 @@ export const ProductDetailPage: React.FC = () => {
                   className={`w-12 h-11 rounded-xl text-xs font-bold transition-all border ${
                     activeSize === s
                       ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
-                      : 'border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400'
+                      : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400'
                   }`}
                 >
                   {s}
                 </button>
               ))}
             </div>
-
-            {showSizeGuide && (
-              <div className="p-3 bg-zinc-100 rounded-xl text-xs text-zinc-700 space-y-1.5 animate-fadeIn">
-                <p className="font-bold text-zinc-900">Standard Brand Size Spec:</p>
-                <p>• Size S: Bust 34", Waist 28", Hip 38"</p>
-                <p>• Size M: Bust 36", Waist 30", Hip 40"</p>
-                <p>• Size L: Bust 38", Waist 32", Hip 42"</p>
-                <p className="text-[11px] text-zinc-500">True to standard Indian retail measurements.</p>
-              </div>
-            )}
           </div>
 
           {/* Action Buttons */}
@@ -239,7 +298,7 @@ export const ProductDetailPage: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => addToCart(product, activeSize, activeColor)}
-                className="flex-1 py-3.5 px-6 rounded-2xl bg-zinc-900 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
+                className="flex-1 py-3.5 px-6 rounded-2xl bg-zinc-900 dark:bg-white hover:bg-emerald-700 dark:hover:bg-emerald-400 text-white dark:text-zinc-900 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Add to Shopping Bag</span>
@@ -259,8 +318,8 @@ export const ProductDetailPage: React.FC = () => {
                 onClick={() => toggleWishlist(product.id)}
                 className={`flex-1 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-colors ${
                   isFavorited
-                    ? 'border-rose-200 bg-rose-50 text-rose-600'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'
+                    ? 'border-rose-200 bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400'
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isFavorited ? 'fill-rose-500 text-rose-500' : ''}`} />
@@ -269,18 +328,18 @@ export const ProductDetailPage: React.FC = () => {
 
               <button
                 onClick={() => setShowPlaylistModal(true)}
-                className="flex-1 py-2.5 rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:text-emerald-700 hover:border-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <Music2 className="w-4 h-4 text-emerald-600" />
-                <span>Add to Fashion Playlist</span>
+                <Music2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <span>Add to Playlist</span>
               </button>
             </div>
           </div>
 
           {/* PIN code delivery check */}
-          <div className="p-4 rounded-2xl bg-white border border-zinc-200/80 space-y-2">
-            <label className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-emerald-700" />
+          <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-2">
+            <label className="text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <Truck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>Delivery & Store Pickup Availability</span>
             </label>
             <div className="flex gap-2">
@@ -293,24 +352,24 @@ export const ProductDetailPage: React.FC = () => {
                   setPinCode(e.target.value);
                   setPinChecked(false);
                 }}
-                className="flex-1 px-3 py-2 text-xs rounded-xl border border-zinc-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="flex-1 px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
               <button
                 onClick={() => {
                   if (pinCode.length >= 6) setPinChecked(true);
                   else showToast('Please enter a valid 6-digit PIN', 'info');
                 }}
-                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold rounded-xl"
+                className="px-4 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-800 dark:text-zinc-200 text-xs font-semibold rounded-xl"
               >
                 Check
               </button>
             </div>
             {pinChecked && (
-              <div className="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded-xl space-y-1">
+              <div className="text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl space-y-1">
                 <p className="font-semibold flex items-center gap-1">
                   <Check className="w-3.5 h-3.5" /> Express Delivery in 2–3 Business Days
                 </p>
-                <p className="text-[11px] text-zinc-600">
+                <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
                   Cash on Delivery & Instant 7-Day Doorstep Returns Available.
                 </p>
               </div>
@@ -318,18 +377,18 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* V-Mart Store Availability Check */}
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2 text-xs">
-            <div className="flex items-center gap-1.5 text-amber-900 font-bold">
-              <MapPin className="w-4 h-4 text-amber-700" />
+          <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 space-y-2 text-xs">
+            <div className="flex items-center gap-1.5 text-amber-900 dark:text-amber-300 font-bold">
+              <MapPin className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>Check In-Store Stock at V-Mart Retail</span>
             </div>
-            <p className="text-[11px] text-zinc-600">
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
               Want to try before buying? Select a local V-Mart store to simulate inventory.
             </p>
             <select
               value={selectedStoreCheck}
               onChange={(e) => setSelectedStoreCheck(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs font-medium"
+              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-amber-200 dark:border-zinc-700 text-zinc-900 dark:text-white text-xs font-medium"
             >
               {STORES.map((s) => (
                 <option key={s.id} value={s.name}>
@@ -337,35 +396,34 @@ export const ProductDetailPage: React.FC = () => {
                 </option>
               ))}
             </select>
-            <p className="text-emerald-800 font-semibold text-[11px] flex items-center gap-1 pt-1">
-              <Check className="w-3 h-3 text-emerald-600" /> Available in Size {activeSize} at this store!
-              (Simulated stock: 3 units)
+            <p className="text-emerald-800 dark:text-emerald-400 font-semibold text-[11px] flex items-center gap-1 pt-1">
+              <Check className="w-3.5 h-3.5" /> Available for same-day trial & Click & Collect
             </p>
           </div>
 
-          {/* Description & Specifications */}
-          <div className="pt-4 border-t border-zinc-200 space-y-3">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-zinc-900">
-              Product Story & Craftsmanship
+          {/* Product Specifications Sheet */}
+          <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
+              Product Specifications & Craft Details
             </h3>
-            <p className="text-xs text-zinc-600 leading-relaxed">{product.description}</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">{product.description}</p>
 
             <div className="grid grid-cols-2 gap-2 text-xs pt-2">
-              <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
+              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
                 <span className="text-[10px] uppercase font-bold text-zinc-400 block">Fabric</span>
-                <span className="font-semibold text-zinc-800">{product.material}</span>
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">{product.material}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
+              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
                 <span className="text-[10px] uppercase font-bold text-zinc-400 block">Silhouette</span>
-                <span className="font-semibold text-zinc-800">{product.fit}</span>
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">{product.fit}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
+              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
                 <span className="text-[10px] uppercase font-bold text-zinc-400 block">Pattern</span>
-                <span className="font-semibold text-zinc-800">{product.pattern}</span>
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">{product.pattern}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/60">
+              <div className="p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
                 <span className="text-[10px] uppercase font-bold text-zinc-400 block">Occasion</span>
-                <span className="font-semibold text-zinc-800 capitalize">{product.occasion}</span>
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200 capitalize">{product.occasion}</span>
               </div>
             </div>
           </div>
@@ -374,17 +432,17 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Real Fit Customer Reviews for this specific piece */}
       {productFitReviews.length > 0 && (
-        <section className="pt-8 border-t border-zinc-200 space-y-6">
+        <section className="pt-8 border-t border-zinc-200 dark:border-zinc-800 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                 Confidence Engine
               </span>
-              <h2 className="text-2xl font-serif font-bold text-zinc-900 mt-0.5">
+              <h2 className="text-2xl font-serif font-bold text-zinc-900 dark:text-white mt-0.5">
                 Real Fit Customer Reviews for This Piece
               </h2>
             </div>
-            <Link to="/real-fit" className="text-xs font-bold text-emerald-700 hover:underline">
+            <Link to="/real-fit" className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
               Browse All Customer Looks →
             </Link>
           </div>
@@ -393,7 +451,7 @@ export const ProductDetailPage: React.FC = () => {
             {productFitReviews.map((rev) => (
               <div
                 key={rev.id}
-                className="bg-white rounded-3xl border border-zinc-200/80 p-5 shadow-xs flex gap-4"
+                className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-5 shadow-xs flex gap-4"
               >
                 <img
                   src={rev.image}
@@ -405,15 +463,15 @@ export const ProductDetailPage: React.FC = () => {
                     <div className="flex items-center gap-1 text-amber-500 text-xs">
                       {'★'.repeat(rev.rating)}
                     </div>
-                    <h4 className="font-bold text-xs text-zinc-900">{rev.customerName}</h4>
-                    <div className="text-[11px] text-zinc-500 flex gap-2">
+                    <h4 className="font-bold text-xs text-zinc-900 dark:text-white">{rev.customerName}</h4>
+                    <div className="text-[11px] text-zinc-500 dark:text-zinc-400 flex gap-2">
                       <span>Height: {rev.height}</span>
                       <span>•</span>
                       <span>Size: {rev.sizePurchased}</span>
                     </div>
                   </div>
-                  <p className="text-xs text-zinc-600 italic">"{rev.reviewText}"</p>
-                  <div className="text-[11px] font-semibold text-emerald-700">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 italic">"{rev.reviewText}"</p>
+                  <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                     Verdict: {rev.fitVerdict}
                   </div>
                 </div>
@@ -424,19 +482,19 @@ export const ProductDetailPage: React.FC = () => {
       )}
 
       {/* Complete the Look / Recommended Pairings */}
-      <section className="pt-8 border-t border-zinc-200 space-y-6">
+      <section className="pt-8 border-t border-zinc-200 dark:border-zinc-800 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
               Stylist Recommendations
             </span>
-            <h2 className="text-2xl font-serif font-bold text-zinc-900 mt-0.5">
+            <h2 className="text-2xl font-serif font-bold text-zinc-900 dark:text-white mt-0.5">
               Complete the Look
             </h2>
           </div>
           <Link
             to="/outfit-builder"
-            className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
           >
             <span>Open in Interactive Outfit Builder</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -450,9 +508,22 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Playlist Modal */}
+      {/* Recently Viewed Items Rail */}
+      <section className="pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <RecentlyViewedRail />
+      </section>
+
+      {/* Modals */}
       {showPlaylistModal && (
         <AddToPlaylistModal product={product} onClose={() => setShowPlaylistModal(false)} />
+      )}
+
+      {showSizeModal && (
+        <SizeAssistantModal
+          product={product}
+          onClose={() => setShowSizeModal(false)}
+          onSelectSize={(size) => setSelectedSize(size)}
+        />
       )}
     </div>
   );

@@ -149,7 +149,7 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
       {/* Title & Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 dark:text-white">
             {queryParam
               ? `Search Results for "${queryParam}"`
               : selectedCategory === 'ethnic'
@@ -158,11 +158,11 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
               ? 'Men’s Contemporary Fashion'
               : 'Curated Fashion Catalog'}
           </h1>
-          <p className="text-xs text-zinc-500 mt-1">
-            Showing <strong className="text-zinc-900">{filteredProducts.length}</strong> fashion-first
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+            Showing <strong className="text-zinc-900 dark:text-zinc-100">{filteredProducts.length}</strong> fashion-first
             pieces
             {priceHideEnabled && (
-              <span className="text-emerald-700 font-semibold ml-1.5">
+              <span className="text-emerald-700 dark:text-emerald-400 font-semibold ml-1.5">
                 • Within ₹{budgetFilter[0]}–₹{budgetFilter[1]} budget
               </span>
             )}
@@ -173,18 +173,18 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsMobileFilterOpen(true)}
-            className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 text-zinc-800 text-xs font-semibold"
+            className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-semibold"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Filters {hasActiveFilters && '• Active'}</span>
           </button>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-zinc-400 hidden sm:inline">Sort By:</span>
+            <span className="text-zinc-400 dark:text-zinc-500 hidden sm:inline">Sort By:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-3 py-2 rounded-xl bg-white border border-zinc-200 text-zinc-800 font-medium text-xs focus:ring-1 focus:ring-emerald-500 cursor-pointer shadow-2xs"
+              className="px-3 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-medium text-xs focus:ring-1 focus:ring-emerald-500 cursor-pointer shadow-2xs"
             >
               <option value="trending">Trending & Spotlight</option>
               <option value="rating">Customer Rating</option>
@@ -265,16 +265,16 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
       {/* Main Grid & Sidebar Layout */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
         {/* Desktop Sidebar Filters */}
-        <aside className="hidden md:block space-y-6 p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-xs sticky top-36">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-zinc-900">
-              <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
+        <aside className="hidden md:block space-y-6 p-5 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-xs sticky top-36">
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+            <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-zinc-900 dark:text-white">
+              <SlidersHorizontal className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
               <span>Filters & Refinements</span>
             </div>
             {hasActiveFilters && (
               <button
                 onClick={clearAllFilters}
-                className="text-[11px] font-semibold text-rose-600 hover:underline"
+                className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline"
               >
                 Reset
               </button>
@@ -283,7 +283,7 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
 
           {/* Categories */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
+            <label className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider block">
               Categories
             </label>
             <div className="space-y-1">
@@ -293,23 +293,23 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                     selectedCategory === cat.id
-                      ? 'bg-emerald-50 text-emerald-800 font-bold'
-                      : 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
                   <span>{cat.name}</span>
-                  <span className="text-[10px] text-zinc-400">({cat.count})</span>
+                  <span className="text-[10px] text-zinc-400 dark:text-zinc-500">({cat.count})</span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* V-Mart Exclusive Toggle */}
-          <div className="pt-3 border-t border-zinc-100">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800">
             <label className="flex items-center justify-between cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-zinc-900 block">V-Mart Exclusive</span>
-                <span className="text-[10px] text-zinc-500">In-store & value retail lines</span>
+                <span className="text-xs font-bold text-zinc-900 dark:text-white block">V-Mart Exclusive</span>
+                <span className="text-[10px] text-zinc-500 dark:text-zinc-400">In-store & value retail lines</span>
               </div>
               <input
                 type="checkbox"
@@ -321,8 +321,8 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
           </div>
 
           {/* Occasion */}
-          <div className="pt-3 border-t border-zinc-100 space-y-2">
-            <label className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+            <label className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider block">
               Occasion
             </label>
             <div className="space-y-1">
@@ -332,20 +332,20 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                   onClick={() => setSelectedOccasion(occ.id)}
                   className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                     selectedOccasion === occ.id
-                      ? 'bg-emerald-50 text-emerald-800 font-bold'
-                      : 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
                   <span>{occ.label}</span>
-                  {selectedOccasion === occ.id && <Check className="w-3.5 h-3.5 text-emerald-600" />}
+                  {selectedOccasion === occ.id && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Color filter */}
-          <div className="pt-3 border-t border-zinc-100 space-y-2">
-            <label className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+            <label className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider block">
               Palette & Color
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -363,8 +363,8 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                     }}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] transition-all ${
                       isSelected
-                        ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold'
-                        : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300'
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-semibold'
+                        : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300'
                     }`}
                   >
                     <span
@@ -379,8 +379,8 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
           </div>
 
           {/* Size filter */}
-          <div className="pt-3 border-t border-zinc-100 space-y-2">
-            <label className="text-xs font-bold text-zinc-900 uppercase tracking-wider block">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+            <label className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider block">
               Size & Fit
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -399,7 +399,7 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                     className={`w-9 h-8 rounded-lg border text-xs font-medium flex items-center justify-center transition-all ${
                       isSelected
                         ? 'border-emerald-600 bg-emerald-600 text-white font-bold'
-                        : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300'
+                        : 'border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300'
                     }`}
                   >
                     {size}
@@ -413,19 +413,19 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
         {/* Product Grid Area */}
         <div className="md:col-span-3">
           {filteredProducts.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-zinc-200/80 p-12 text-center space-y-4 shadow-xs">
-              <div className="w-16 h-16 rounded-full bg-zinc-100 mx-auto flex items-center justify-center text-zinc-400">
+            <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-12 text-center space-y-4 shadow-xs">
+              <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-800 mx-auto flex items-center justify-center text-zinc-400">
                 <SlidersHorizontal className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-zinc-900">No pieces match your filters</h3>
-              <p className="text-xs text-zinc-500 max-w-sm mx-auto leading-relaxed">
+              <h3 className="text-lg font-bold text-zinc-900 dark:text-white">No pieces match your filters</h3>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto leading-relaxed">
                 {priceHideEnabled
                   ? `There are no pieces within your current budget of ₹${budgetFilter[0]}–₹${budgetFilter[1]}. Try adjusting your budget or clearing filters.`
                   : 'Try loosening your color, size, or occasion filters to see more results.'}
               </p>
               <button
                 onClick={clearAllFilters}
-                className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-white hover:bg-emerald-700 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-xs transition-colors shadow-xs"
               >
                 Reset All Filters
               </button>
@@ -442,12 +442,12 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
 
       {/* Mobile Filters Modal */}
       {isMobileFilterOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white p-6 animate-slideUp">
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-200">
-            <h3 className="font-bold text-base text-zinc-900">Filter Products</h3>
+        <div className="fixed inset-0 z-50 flex flex-col bg-white dark:bg-zinc-900 p-6 animate-slideUp">
+          <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
+            <h3 className="font-bold text-base text-zinc-900 dark:text-white">Filter Products</h3>
             <button
               onClick={() => setIsMobileFilterOpen(false)}
-              className="p-1 rounded-full text-zinc-500 hover:bg-zinc-100"
+              className="p-1 rounded-full text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
             >
               <X className="w-6 h-6" />
             </button>
@@ -455,7 +455,7 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
 
           <div className="flex-1 overflow-y-auto py-4 space-y-6">
             <div>
-              <span className="font-bold text-xs uppercase text-zinc-500 block mb-2">Category</span>
+              <span className="font-bold text-xs uppercase text-zinc-500 dark:text-zinc-400 block mb-2">Category</span>
               <div className="grid grid-cols-2 gap-2">
                 {CATEGORIES.map((c) => (
                   <button
@@ -463,8 +463,8 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                     onClick={() => setSelectedCategory(c.id)}
                     className={`p-2.5 rounded-xl border text-xs font-semibold ${
                       selectedCategory === c.id
-                        ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                        : 'border-zinc-200'
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                        : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {c.name}
@@ -474,7 +474,7 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
             </div>
 
             <div>
-              <span className="font-bold text-xs uppercase text-zinc-500 block mb-2">Occasion</span>
+              <span className="font-bold text-xs uppercase text-zinc-500 dark:text-zinc-400 block mb-2">Occasion</span>
               <div className="grid grid-cols-2 gap-2">
                 {occasions.map((o) => (
                   <button
@@ -482,8 +482,8 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
                     onClick={() => setSelectedOccasion(o.id)}
                     className={`p-2.5 rounded-xl border text-xs font-semibold ${
                       selectedOccasion === o.id
-                        ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                        : 'border-zinc-200'
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                        : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {o.label}
@@ -493,16 +493,16 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-zinc-200 flex gap-2">
+          <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
             <button
               onClick={clearAllFilters}
-              className="flex-1 py-3 text-xs font-semibold text-zinc-700 bg-zinc-100 rounded-xl"
+              className="flex-1 py-3 text-xs font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 rounded-xl"
             >
               Reset
             </button>
             <button
               onClick={() => setIsMobileFilterOpen(false)}
-              className="flex-1 py-3 text-xs font-bold text-white bg-zinc-900 rounded-xl"
+              className="flex-1 py-3 text-xs font-bold text-white bg-zinc-900 dark:bg-emerald-600 rounded-xl"
             >
               Apply ({filteredProducts.length})
             </button>

@@ -9,12 +9,17 @@ import {
   Heart,
   ArrowRight,
   RefreshCw,
-  ExternalLink
+  ExternalLink,
+  Package,
+  HelpCircle,
+  Settings,
+  Scale,
+  User
 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
 
 export const Footer: React.FC = () => {
-  const { resetDemoData, showToast } = useShop();
+  const { resetAllState, showToast } = useShop();
   const [email, setEmail] = useState('');
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -86,7 +91,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              An independent product design case study exploring the future of social e-commerce,
+              An independent product design concept exploring the future of social e-commerce,
               Price-Free browsing, and omni-channel retail integration with V-Mart Retail Ltd.
             </p>
 
@@ -135,6 +140,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/compare" className="hover:text-emerald-400 transition-colors">
+                  Garment Comparison Tool
+                </Link>
+              </li>
+              <li>
                 <Link to="/moods" className="hover:text-emerald-400 transition-colors">
                   Mood-Based Collections
                 </Link>
@@ -147,40 +157,40 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Interactive Innovations */}
+          {/* Customer & Account Suite */}
           <div className="space-y-3 text-xs">
             <h6 className="font-bold text-white uppercase tracking-wider text-[11px]">
-              Omni & Innovations
+              Account & Support
             </h6>
             <ul className="space-y-2 text-zinc-400">
               <li>
-                <Link to="/stores" className="hover:text-emerald-400 transition-colors">
-                  V-Mart Red Carpet In-Store Hubs
+                <Link to="/account" className="hover:text-emerald-400 transition-colors">
+                  My Profile & Addresses
                 </Link>
               </li>
               <li>
-                <Link to="/fashion-assistant" className="hover:text-emerald-400 transition-colors">
-                  AI LimeStylist Assistant
+                <Link to="/orders" className="hover:text-emerald-400 transition-colors">
+                  Track Orders & Returns
+                </Link>
+              </li>
+              <li>
+                <Link to="/help" className="hover:text-emerald-400 transition-colors">
+                  24/7 Help Center & FAQs
+                </Link>
+              </li>
+              <li>
+                <Link to="/settings" className="hover:text-emerald-400 transition-colors">
+                  Preferences & Dark Mode
+                </Link>
+              </li>
+              <li>
+                <Link to="/stores" className="hover:text-emerald-400 transition-colors">
+                  V-Mart Click & Collect Hubs
                 </Link>
               </li>
               <li>
                 <Link to="/wardrobe" className="hover:text-emerald-400 transition-colors">
                   My Digital Wardrobe
-                </Link>
-              </li>
-              <li>
-                <Link to="/calendar" className="hover:text-emerald-400 transition-colors">
-                  Occasion Fashion Calendar
-                </Link>
-              </li>
-              <li>
-                <Link to="/challenges" className="hover:text-emerald-400 transition-colors">
-                  Community Styling Challenges
-                </Link>
-              </li>
-              <li>
-                <Link to="/wrapped" className="hover:text-emerald-400 transition-colors">
-                  Your Fashion Wrapped 2026
                 </Link>
               </li>
             </ul>
@@ -207,7 +217,7 @@ export const Footer: React.FC = () => {
               <li className="pt-3">
                 <button
                   type="button"
-                  onClick={resetDemoData}
+                  onClick={resetAllState}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 text-[11px] font-medium transition-colors"
                 >
                   <RefreshCw className="w-3 h-3 text-emerald-400" />

@@ -21,6 +21,7 @@ import { ProductCard } from '../components/common/ProductCard';
 import { PriceHideControl } from '../components/common/PriceHideControl';
 import { CREATORS } from '../data/creators';
 import { REAL_FIT_REVIEWS } from '../data/reviews';
+import { RecentlyViewedRail } from '../components/common/RecentlyViewedRail';
 
 export const HomePage: React.FC = () => {
   const { products, playlists, fashionDNA, setIsFashionDNAModalOpen, priceHideEnabled } = useShop();
@@ -475,6 +476,11 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* 9.5 Recently Viewed Rail */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+        <RecentlyViewedRail />
       </section>
 
       {/* 10. Interactive Outfit Builder Teaser */}
