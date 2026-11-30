@@ -104,12 +104,12 @@ export const OutfitBuilderPage: React.FC = () => {
 
       {/* Step 1: Select Hero Product */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
+        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
           <div>
-            <h3 className="font-bold text-sm text-zinc-900">Step 1: Choose Your Hero Garment</h3>
-            <p className="text-xs text-zinc-500">The centerpiece your entire look builds around.</p>
+            <h3 className="font-bold text-sm text-zinc-900 dark:text-white">Step 1: Choose Your Hero Garment</h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">The centerpiece your entire look builds around.</p>
           </div>
-          <span className="text-xs text-emerald-700 font-semibold">
+          <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
             Active: {heroProduct.name.slice(0, 24)}...
           </span>
         </div>
@@ -123,11 +123,11 @@ export const OutfitBuilderPage: React.FC = () => {
                 onClick={() => setHeroProduct(p)}
                 className={`w-36 shrink-0 rounded-2xl border overflow-hidden cursor-pointer transition-all ${
                   isSelected
-                    ? 'border-emerald-600 ring-2 ring-emerald-500 shadow-md scale-102'
-                    : 'border-zinc-200 hover:border-zinc-300 bg-white'
+                    ? 'border-emerald-600 ring-2 ring-emerald-500 shadow-md scale-102 bg-white dark:bg-zinc-900'
+                    : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900'
                 }`}
               >
-                <div className="aspect-3/4 relative overflow-hidden bg-zinc-100">
+                <div className="aspect-3/4 relative overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                   <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                   {isSelected && (
                     <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">
@@ -135,9 +135,9 @@ export const OutfitBuilderPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <div className="p-2 text-center bg-white">
-                  <p className="text-[11px] font-bold text-zinc-900 truncate">{p.name}</p>
-                  <p className="text-[11px] text-emerald-700 font-bold">₹{p.price}</p>
+                <div className="p-2 text-center bg-white dark:bg-zinc-900">
+                  <p className="text-[11px] font-bold text-zinc-900 dark:text-zinc-100 truncate">{p.name}</p>
+                  <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">₹{p.price}</p>
                 </div>
               </div>
             );
@@ -147,10 +147,10 @@ export const OutfitBuilderPage: React.FC = () => {
 
       {/* Step 2: The Coordinated 4-Piece Canvas */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
+        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
           <div>
-            <h3 className="font-bold text-sm text-zinc-900">Step 2: Recommended Coordinates</h3>
-            <p className="text-xs text-zinc-500">
+            <h3 className="font-bold text-sm text-zinc-900 dark:text-white">Step 2: Recommended Coordinates</h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Harmonized by color palette, occasion, and fabric drape.
             </p>
           </div>
@@ -158,61 +158,61 @@ export const OutfitBuilderPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Slot 1: Hero */}
-          <div className="bg-white rounded-3xl border-2 border-emerald-600/60 p-4 flex flex-col justify-between space-y-3 shadow-md relative">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border-2 border-emerald-600/60 p-4 flex flex-col justify-between space-y-3 shadow-md relative">
             <span className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
               Hero Piece
             </span>
-            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100">
+            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
               <img src={heroProduct.image} alt={heroProduct.name} className="w-full h-full object-cover" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
                 {heroProduct.brand}
               </span>
-              <h4 className="text-xs font-bold text-zinc-900 line-clamp-1">{heroProduct.name}</h4>
-              <p className="text-xs font-extrabold text-zinc-900 mt-1">₹{heroProduct.price}</p>
+              <h4 className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-1">{heroProduct.name}</h4>
+              <p className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">₹{heroProduct.price}</p>
             </div>
           </div>
 
           {/* Slot 2: Bottom */}
-          <div className="bg-white rounded-3xl border border-zinc-200/80 p-4 flex flex-col justify-between space-y-3 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-4 flex flex-col justify-between space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                 Bottoms Pairing
               </span>
               <button
                 onClick={() => setActiveSwapSlot('bottom')}
-                className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1"
+                className="text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 font-bold flex items-center gap-1"
               >
                 <RefreshCw className="w-3 h-3" /> Swap
               </button>
             </div>
-            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100">
+            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
               <img src={selectedBottom.image} alt={selectedBottom.name} className="w-full h-full object-cover" />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
                 {selectedBottom.brand}
               </span>
-              <h4 className="text-xs font-bold text-zinc-900 line-clamp-1">{selectedBottom.name}</h4>
-              <p className="text-xs font-extrabold text-zinc-900 mt-1">₹{selectedBottom.price}</p>
+              <h4 className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-1">{selectedBottom.name}</h4>
+              <p className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">₹{selectedBottom.price}</p>
             </div>
           </div>
 
           {/* Slot 3: Footwear */}
-          <div className="bg-white rounded-3xl border border-zinc-200/80 p-4 flex flex-col justify-between space-y-3 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-4 flex flex-col justify-between space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                 Footwear Pairing
               </span>
               <button
                 onClick={() => setActiveSwapSlot('footwear')}
-                className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1"
+                className="text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 font-bold flex items-center gap-1"
               >
                 <RefreshCw className="w-3 h-3" /> Swap
               </button>
             </div>
-            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100">
+            <div className="aspect-3/4 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800">
               <img
                 src={selectedFootwear.image}
                 alt={selectedFootwear.name}
@@ -220,23 +220,23 @@ export const OutfitBuilderPage: React.FC = () => {
               />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
                 {selectedFootwear.brand}
               </span>
-              <h4 className="text-xs font-bold text-zinc-900 line-clamp-1">{selectedFootwear.name}</h4>
-              <p className="text-xs font-extrabold text-zinc-900 mt-1">₹{selectedFootwear.price}</p>
+              <h4 className="text-xs font-bold text-zinc-900 dark:text-white line-clamp-1">{selectedFootwear.name}</h4>
+              <p className="text-xs font-extrabold text-zinc-900 dark:text-white mt-1">₹{selectedFootwear.price}</p>
             </div>
           </div>
 
           {/* Slot 4: Accessory */}
-          <div className="bg-white rounded-3xl border border-zinc-200/80 p-4 flex flex-col justify-between space-y-3 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 p-4 flex flex-col justify-between space-y-3 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
                 Statement Accessory
               </span>
               <button
                 onClick={() => setActiveSwapSlot('accessory')}
-                className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1"
+                className="text-xs text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 font-bold flex items-center gap-1"
               >
                 <RefreshCw className="w-3 h-3" /> Swap
               </button>
@@ -295,14 +295,14 @@ export const OutfitBuilderPage: React.FC = () => {
       {/* Item Swap Modal */}
       {activeSwapSlot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-zinc-100 space-y-4 animate-scaleUp">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
-              <h3 className="font-bold text-sm text-zinc-900 capitalize">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-zinc-100 dark:border-zinc-800 space-y-4 animate-scaleUp">
+            <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800">
+              <h3 className="font-bold text-sm text-zinc-900 dark:text-white capitalize">
                 Swap {activeSwapSlot} Alternative
               </h3>
               <button
                 onClick={() => setActiveSwapSlot(null)}
-                className="text-xs font-semibold text-zinc-400 hover:text-zinc-700"
+                className="text-xs font-semibold text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
               >
                 Close
               </button>
@@ -323,11 +323,11 @@ export const OutfitBuilderPage: React.FC = () => {
                     if (activeSwapSlot === 'accessory') setSelectedAccessory(alt);
                     setActiveSwapSlot(null);
                   }}
-                  className="p-3 rounded-2xl border border-zinc-200 hover:border-emerald-500 hover:bg-emerald-50/20 cursor-pointer transition-all flex flex-col justify-between"
+                  className="p-3 rounded-2xl border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/20 dark:hover:bg-emerald-950/20 cursor-pointer transition-all flex flex-col justify-between"
                 >
                   <img src={alt.image} alt={alt.name} className="w-full aspect-3/4 object-cover rounded-xl" />
-                  <p className="text-xs font-bold text-zinc-900 mt-2 truncate">{alt.name}</p>
-                  <p className="text-xs font-extrabold text-emerald-700">₹{alt.price}</p>
+                  <p className="text-xs font-bold text-zinc-900 dark:text-white mt-2 truncate">{alt.name}</p>
+                  <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">₹{alt.price}</p>
                 </div>
               ))}
             </div>

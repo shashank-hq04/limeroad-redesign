@@ -47,9 +47,9 @@ export const RealFitPage: React.FC = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-zinc-400 font-semibold mr-1">Filter by Height:</span>
+          <span className="text-xs text-zinc-400 dark:text-zinc-500 font-semibold mr-1">Filter by Height:</span>
           {[
             { id: 'all', label: 'All Heights' },
             { id: 'petite', label: "Petite (5'2\"–5'4\")" },
@@ -60,8 +60,8 @@ export const RealFitPage: React.FC = () => {
               onClick={() => setHeightFilter(h.id as any)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 heightFilter === h.id
-                  ? 'bg-zinc-900 text-white shadow-xs'
-                  : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200'
+                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-xs'
+                  : 'bg-white dark:bg-zinc-850 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'
               }`}
             >
               {h.label}
@@ -70,15 +70,15 @@ export const RealFitPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-zinc-400 font-semibold mr-1">Fit Feel:</span>
+          <span className="text-xs text-zinc-400 dark:text-zinc-500 font-semibold mr-1">Fit Feel:</span>
           {['all', 'True to Size', 'Relaxed Fit'].map((v) => (
             <button
               key={v}
               onClick={() => setVerdictFilter(v as any)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 verdictFilter === v
-                  ? 'bg-emerald-700 text-white shadow-xs'
-                  : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200'
+                  ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-xs'
+                  : 'bg-white dark:bg-zinc-850 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'
               }`}
             >
               {v === 'all' ? 'All Fits' : v}
@@ -94,10 +94,10 @@ export const RealFitPage: React.FC = () => {
           return (
             <div
               key={rev.id}
-              className="bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-3/4 overflow-hidden bg-zinc-100">
+                <div className="relative aspect-3/4 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                   <img src={rev.image} alt={rev.customerName} className="w-full h-full object-cover" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
                     <span className="bg-zinc-900/90 backdrop-blur-xs px-2.5 py-0.5 rounded-md font-bold text-[10px]">
@@ -112,8 +112,8 @@ export const RealFitPage: React.FC = () => {
                 <div className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-bold text-sm text-zinc-900">{rev.customerName}</h4>
-                      <span className="text-[11px] text-zinc-400">
+                      <h4 className="font-bold text-sm text-zinc-900 dark:text-white">{rev.customerName}</h4>
+                      <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
                         {rev.customerCity} • {rev.date}
                       </span>
                     </div>
@@ -122,7 +122,7 @@ export const RealFitPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-xs text-zinc-600 italic leading-relaxed">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 italic leading-relaxed">
                     "{rev.reviewText}"
                   </p>
                 </div>
@@ -130,7 +130,7 @@ export const RealFitPage: React.FC = () => {
 
               {/* Linked Product Card Snippet */}
               {product && (
-                <div className="p-4 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between gap-3">
+                <div className="p-4 bg-zinc-50 dark:bg-zinc-850 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={product.image}
@@ -138,14 +138,14 @@ export const RealFitPage: React.FC = () => {
                       className="w-10 h-12 object-cover rounded-lg bg-white shrink-0"
                     />
                     <div className="truncate">
-                      <p className="text-xs font-bold text-zinc-900 truncate">{product.name}</p>
-                      <p className="text-xs font-extrabold text-emerald-700">₹{product.price}</p>
+                      <p className="text-xs font-bold text-zinc-900 dark:text-white truncate">{product.name}</p>
+                      <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">₹{product.price}</p>
                     </div>
                   </div>
 
                   <Link
                     to={`/product/${product.id}`}
-                    className="px-3 py-1.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-emerald-700 transition-colors shrink-0 flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-emerald-700 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-zinc-950 dark:hover:text-white font-bold text-xs transition-colors shrink-0 flex items-center gap-1 shadow-xs"
                   >
                     <span>Shop Look</span>
                     <ArrowRight className="w-3 h-3" />

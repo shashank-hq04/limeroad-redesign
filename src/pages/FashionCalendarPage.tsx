@@ -77,19 +77,19 @@ export const FashionCalendarPage: React.FC = () => {
               onClick={() => setActiveEventId(ev.id)}
               className={`p-5 rounded-3xl border text-left transition-all flex flex-col justify-between space-y-3 ${
                 isSelected
-                  ? 'border-emerald-600 bg-emerald-50/50 shadow-md ring-1 ring-emerald-500'
-                  : 'border-zinc-200 bg-white hover:border-zinc-300'
+                  ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 shadow-md ring-1 ring-emerald-500'
+                  : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700'
               }`}
             >
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
                   {ev.dateRange}
                 </span>
-                <h3 className="font-serif font-bold text-base text-zinc-900 pt-1">{ev.title}</h3>
-                <p className="text-xs text-zinc-500 line-clamp-2">{ev.description}</p>
+                <h3 className="font-serif font-bold text-base text-zinc-900 dark:text-white pt-1">{ev.title}</h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2">{ev.description}</p>
               </div>
 
-              <span className="text-[11px] font-bold text-zinc-400">{ev.tag}</span>
+              <span className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500">{ev.tag}</span>
             </button>
           );
         })}
@@ -97,16 +97,16 @@ export const FashionCalendarPage: React.FC = () => {
 
       {/* Selected Event Wardrobe Grid */}
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-200 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <div>
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
               {activeEvent.dateRange}
             </span>
-            <h2 className="text-2xl font-serif font-bold text-zinc-900 mt-0.5">
+            <h2 className="text-2xl font-serif font-bold text-zinc-900 dark:text-white mt-0.5">
               Curated Outfits for {activeEvent.title}
             </h2>
           </div>
-          <span className="text-xs text-zinc-500">{eventProducts.length} Styled Pieces</span>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">{eventProducts.length} Styled Pieces</span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">

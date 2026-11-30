@@ -79,7 +79,7 @@ export const PlaylistDetailPage: React.FC = () => {
       <div>
         <Link
           to="/playlists"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-900"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Playlists</span>
@@ -188,29 +188,29 @@ export const PlaylistDetailPage: React.FC = () => {
 
       {/* Styled Items in Playlist */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
+        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <div>
-            <h2 className="text-xl font-serif font-bold text-zinc-900">
+            <h2 className="text-xl font-serif font-bold text-zinc-900 dark:text-white">
               Styled Coordinates in This Playlist ({playlistProducts.length})
             </h2>
-            <p className="text-xs text-zinc-500">Each piece complements the complete editorial look.</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Each piece complements the complete editorial look.</p>
           </div>
 
-          <div className="text-xs text-zinc-500">
-            Total Look Cost: <strong className="text-zinc-900 font-bold">₹{totalBundlePrice}</strong>
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            Total Look Cost: <strong className="text-zinc-900 dark:text-white font-bold">₹{totalBundlePrice}</strong>
           </div>
         </div>
 
         {playlistProducts.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-zinc-200 p-12 text-center space-y-3">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-12 text-center space-y-3">
             <Music2 className="w-8 h-8 text-zinc-400 mx-auto" />
-            <h3 className="font-bold text-zinc-800 text-sm">This playlist has no items yet</h3>
-            <p className="text-xs text-zinc-500">
+            <h3 className="font-bold text-zinc-800 dark:text-zinc-200 text-sm">This playlist has no items yet</h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Browse our catalog and use the "Add to Playlist" button to curate pieces here.
             </p>
             <Link
               to="/women"
-              className="inline-block px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-semibold"
+              className="inline-block px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold"
             >
               Discover Pieces
             </Link>

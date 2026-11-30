@@ -28,10 +28,10 @@ export const CreatorsPage: React.FC = () => {
         {CREATORS.map((creator) => (
           <div
             key={creator.id}
-            className="bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
             <div>
-              <div className="relative aspect-16/7 overflow-hidden bg-zinc-100">
+              <div className="relative aspect-16/7 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <img
                   src={creator.coverImage}
                   alt={creator.name}
@@ -45,11 +45,11 @@ export const CreatorsPage: React.FC = () => {
                   <img
                     src={creator.avatar}
                     alt={creator.name}
-                    className="w-20 h-20 rounded-2xl object-cover border-4 border-white shadow-md"
+                    className="w-20 h-20 rounded-2xl object-cover border-4 border-white dark:border-zinc-900 shadow-md"
                   />
                   <Link
                     to={`/creator/${creator.id}`}
-                    className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-xs transition-colors shadow-xs"
                   >
                     View Looks & Bio
                   </Link>
@@ -57,23 +57,23 @@ export const CreatorsPage: React.FC = () => {
 
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-serif font-bold text-lg text-zinc-900">{creator.name}</h3>
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.2 rounded-md">
+                    <h3 className="font-serif font-bold text-lg text-zinc-900 dark:text-white">{creator.name}</h3>
+                    <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded-md">
                       Verified
                     </span>
                   </div>
-                  <span className="text-xs text-zinc-400">@{creator.handle}</span>
+                  <span className="text-xs text-zinc-400 dark:text-zinc-500">@{creator.handle}</span>
                   <div className="pt-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-zinc-100 text-zinc-600">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                       {creator.styleAesthetic}
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-600 pt-2 leading-relaxed">{creator.bio}</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 pt-2 leading-relaxed">{creator.bio}</p>
                 </div>
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500 font-semibold">
+            <div className="px-6 py-4 bg-zinc-50 dark:bg-zinc-850 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 font-semibold">
               <span>{creator.followers} Community Followers</span>
               <span>{creator.looksCount} Curated Looks</span>
             </div>

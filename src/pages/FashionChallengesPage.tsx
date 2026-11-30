@@ -63,10 +63,10 @@ export const FashionChallengesPage: React.FC = () => {
         {challenges.map((c) => (
           <div
             key={c.id}
-            className="bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
             <div>
-              <div className="relative aspect-16/10 overflow-hidden bg-zinc-100">
+              <div className="relative aspect-16/10 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <img src={c.coverImage} alt={c.title} className="w-full h-full object-cover" />
                 <div className="absolute top-3 left-3 bg-amber-500 text-zinc-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded shadow-sm">
                   {c.difficulty}
@@ -81,17 +81,17 @@ export const FashionChallengesPage: React.FC = () => {
                   {c.tags.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-zinc-100 text-zinc-600"
+                      className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="font-serif font-bold text-lg text-zinc-900">{c.title}</h3>
-                <p className="text-xs text-zinc-600 leading-relaxed">{c.description}</p>
+                <h3 className="font-serif font-bold text-lg text-zinc-900 dark:text-white">{c.title}</h3>
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">{c.description}</p>
 
-                <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200/60 text-xs text-amber-900 font-medium">
+                <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200/60 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 font-medium">
                   <strong>Reward:</strong> {c.prize}
                 </div>
               </div>
@@ -100,7 +100,7 @@ export const FashionChallengesPage: React.FC = () => {
             <div className="p-6 pt-0 space-y-2">
               <Link
                 to="/playlists"
-                className="w-full py-3 px-4 rounded-xl bg-zinc-900 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
+                className="w-full py-3 px-4 rounded-xl bg-zinc-900 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
                 <span>Curate Look for This Challenge</span>
                 <ArrowRight className="w-4 h-4" />

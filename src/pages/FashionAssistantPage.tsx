@@ -123,7 +123,7 @@ export const FashionAssistantPage: React.FC = () => {
 
       {/* Quick Prompts */}
       <div className="space-y-1.5">
-        <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">
+        <span className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
           Try Asking:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -131,7 +131,7 @@ export const FashionAssistantPage: React.FC = () => {
             <button
               key={prompt}
               onClick={() => handleQuery(prompt)}
-              className="px-3.5 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-emerald-500 hover:bg-emerald-50 text-xs text-zinc-700 font-medium transition-colors shadow-2xs"
+              className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 font-medium transition-colors shadow-2xs"
             >
               "{prompt}"
             </button>
@@ -156,8 +156,8 @@ export const FashionAssistantPage: React.FC = () => {
               <div
                 className={`p-4 rounded-3xl text-xs sm:text-sm leading-relaxed shadow-xs ${
                   msg.sender === 'user'
-                    ? 'bg-zinc-900 text-white rounded-tr-xs'
-                    : 'bg-white text-zinc-800 border border-zinc-200/80 rounded-tl-xs'
+                    ? 'bg-zinc-900 dark:bg-emerald-600 text-white rounded-tr-xs'
+                    : 'bg-white dark:bg-zinc-850 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/80 rounded-tl-xs'
                 }`}
               >
                 {msg.text}
@@ -180,7 +180,7 @@ export const FashionAssistantPage: React.FC = () => {
             <div className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="p-3 bg-white rounded-2xl border border-zinc-200 flex gap-1 items-center">
+            <div className="p-3 bg-white dark:bg-zinc-850 rounded-2xl border border-zinc-200 dark:border-zinc-700 flex gap-1 items-center">
               <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce" />
               <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce delay-100" />
               <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce delay-200" />
@@ -190,7 +190,7 @@ export const FashionAssistantPage: React.FC = () => {
       </div>
 
       {/* Input bar */}
-      <div className="sticky bottom-4 bg-white/95 backdrop-blur-md p-3 rounded-2xl border border-zinc-200 shadow-xl flex gap-2">
+      <div className="sticky bottom-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xl flex gap-2">
         <input
           type="text"
           placeholder="e.g. Sangeet outfit under ₹2,000 with matching footwear..."
@@ -199,11 +199,11 @@ export const FashionAssistantPage: React.FC = () => {
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleQuery(inputQuery);
           }}
-          className="flex-1 px-4 py-2 text-xs sm:text-sm focus:outline-none"
+          className="flex-1 px-4 py-2 text-xs sm:text-sm focus:outline-none bg-transparent text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500"
         />
         <button
           onClick={() => handleQuery(inputQuery)}
-          className="px-5 py-2.5 bg-zinc-900 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+          className="px-5 py-2.5 bg-zinc-900 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
         >
           <span>Ask</span>
           <Send className="w-3.5 h-3.5" />

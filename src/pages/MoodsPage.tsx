@@ -61,16 +61,16 @@ export const MoodsPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       {/* Mood Selector Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 border-b border-zinc-200">
-        <span className="text-xs text-zinc-400 font-semibold mr-1">Choose Mood:</span>
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 border-b border-zinc-200 dark:border-zinc-800">
+        <span className="text-xs text-zinc-400 dark:text-zinc-500 font-semibold mr-1">Choose Mood:</span>
         {moodsList.map((m) => (
           <button
             key={m.id}
             onClick={() => setSearchParams({ mood: m.id })}
             className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${
               currentMood.id === m.id
-                ? 'bg-zinc-900 text-white shadow-sm'
-                : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200'
+                ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-sm'
+                : 'bg-white dark:bg-zinc-850 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700'
             }`}
           >
             {m.title}
@@ -102,12 +102,12 @@ export const MoodsPage: React.FC = () => {
 
       {/* Products matching this mood */}
       <div className="space-y-4">
-        <div className="flex justify-between items-end border-b border-zinc-200 pb-3">
+        <div className="flex justify-between items-end border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <div>
-            <h2 className="text-xl font-serif font-bold text-zinc-900">
+            <h2 className="text-xl font-serif font-bold text-zinc-900 dark:text-white">
               Curated Wardrobe for {currentMood.title} ({moodProducts.length} Pieces)
             </h2>
-            <p className="text-xs text-zinc-500">Stylist-approved pairings tailored to this vibe.</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Stylist-approved pairings tailored to this vibe.</p>
           </div>
         </div>
 

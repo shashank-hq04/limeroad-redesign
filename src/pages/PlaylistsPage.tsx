@@ -79,15 +79,15 @@ export const PlaylistsPage: React.FC = () => {
 
       {/* Tag filters */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-        <span className="text-xs text-zinc-400 font-semibold mr-1">Vibe Filter:</span>
+        <span className="text-xs text-zinc-400 dark:text-zinc-500 font-semibold mr-1">Vibe Filter:</span>
         {tags.map((t) => (
           <button
             key={t}
             onClick={() => setSelectedTag(t)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
               selectedTag === t
-                ? 'bg-zinc-900 text-white shadow-xs'
-                : 'bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200'
+                ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-xs'
+                : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800'
             }`}
           >
             {t === 'all' ? 'All Community Edits' : t}
@@ -101,10 +101,10 @@ export const PlaylistsPage: React.FC = () => {
           <Link
             key={pl.id}
             to={`/playlists/${pl.id}`}
-            className="group bg-white rounded-3xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            className="group bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
             <div>
-              <div className="relative aspect-16/10 overflow-hidden bg-zinc-100">
+              <div className="relative aspect-16/10 overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <img
                   src={pl.coverImage}
                   alt={pl.title}
@@ -126,33 +126,33 @@ export const PlaylistsPage: React.FC = () => {
                   {pl.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 text-zinc-600 uppercase tracking-wider"
+                      className="px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 uppercase tracking-wider"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <h3 className="font-serif font-bold text-lg text-zinc-900 group-hover:text-emerald-800 transition-colors line-clamp-1">
+                <h3 className="font-serif font-bold text-lg text-zinc-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors line-clamp-1">
                   {pl.title}
                 </h3>
-                <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
                   {pl.description}
                 </p>
               </div>
             </div>
 
             <div className="p-5 pt-0">
-              <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
+              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <img
                     src={pl.creator.avatar}
                     alt={pl.creator.name}
                     className="w-6 h-6 rounded-full object-cover border border-emerald-500"
                   />
-                  <span className="text-xs text-zinc-700 font-semibold">{pl.creator.name}</span>
+                  <span className="text-xs text-zinc-700 dark:text-zinc-300 font-semibold">{pl.creator.name}</span>
                 </div>
-                <span className="text-xs font-bold text-emerald-700 group-hover:underline flex items-center gap-1">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 group-hover:underline flex items-center gap-1">
                   <span>View Look</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
@@ -165,15 +165,15 @@ export const PlaylistsPage: React.FC = () => {
       {/* Create Playlist Modal */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-zinc-100 space-y-4 animate-scaleUp">
-            <div className="flex items-center gap-2 pb-2 border-b border-zinc-100">
-              <FolderPlus className="w-5 h-5 text-emerald-700" />
-              <h3 className="font-bold text-zinc-900 text-sm">Create Fashion Playlist</h3>
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-zinc-100 dark:border-zinc-800 space-y-4 animate-scaleUp">
+            <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
+              <FolderPlus className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
+              <h3 className="font-bold text-zinc-900 dark:text-white text-sm">Create Fashion Playlist</h3>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                   Playlist Title *
                 </label>
                 <input
@@ -182,12 +182,12 @@ export const PlaylistsPage: React.FC = () => {
                   placeholder="e.g. Minimalist Monsoon or Jaipur Wedding"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                   Description
                 </label>
                 <textarea
@@ -195,7 +195,7 @@ export const PlaylistsPage: React.FC = () => {
                   placeholder="Describe the occasion, color palette, or styling vision..."
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export const PlaylistsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="flex-1 py-2.5 text-xs font-medium text-zinc-600 bg-zinc-100 hover:bg-zinc-200 rounded-xl"
+                  className="flex-1 py-2.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 rounded-xl"
                 >
                   Cancel
                 </button>

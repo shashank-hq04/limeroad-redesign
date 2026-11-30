@@ -126,13 +126,13 @@ export const FashionWrappedPage: React.FC = () => {
       </div>
 
       {/* Share action */}
-      <div className="flex justify-between items-center text-xs text-zinc-500">
-        <Link to="/women" className="hover:text-zinc-800 font-semibold">
+      <div className="flex justify-between items-center text-xs text-zinc-500 dark:text-zinc-400">
+        <Link to="/women" className="hover:text-zinc-800 dark:hover:text-zinc-200 font-semibold transition-colors">
           ← Back to Catalog
         </Link>
         <button
           onClick={handleShareCard}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-emerald-700 transition-colors shadow-sm"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-xs transition-colors shadow-sm"
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>Share Wrapped Summary</span>

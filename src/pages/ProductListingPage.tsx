@@ -198,31 +198,31 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
       {/* Active Filter Chips */}
       {hasActiveFilters && (
         <div className="flex flex-wrap items-center gap-2 pt-1 pb-2">
-          <span className="text-xs text-zinc-400 font-medium mr-1">Active:</span>
+          <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium mr-1">Active:</span>
 
           {selectedCategory !== 'all' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium">
               Category: {selectedCategory}
               <button onClick={() => setSelectedCategory('all')}>
-                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700" />
+                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200" />
               </button>
             </span>
           )}
 
           {onlyVMartExclusive && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-xs font-medium">
               V-Mart Exclusive
               <button onClick={() => setOnlyVMartExclusive(false)}>
-                <X className="w-3 h-3 text-amber-500 hover:text-amber-800" />
+                <X className="w-3 h-3 text-amber-500 hover:text-amber-800 dark:hover:text-amber-200" />
               </button>
             </span>
           )}
 
           {selectedOccasion !== 'all' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium">
               Occasion: {selectedOccasion}
               <button onClick={() => setSelectedOccasion('all')}>
-                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700" />
+                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200" />
               </button>
             </span>
           )}
@@ -230,13 +230,13 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
           {selectedColors.map((col) => (
             <span
               key={col}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium"
             >
               Color: {col}
               <button
                 onClick={() => setSelectedColors(selectedColors.filter((c) => c !== col))}
               >
-                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700" />
+                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200" />
               </button>
             </span>
           ))}
@@ -244,18 +244,18 @@ export const ProductListingPage: React.FC<{ initialCategory?: string }> = ({
           {selectedSizes.map((s) => (
             <span
               key={s}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-medium"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-medium"
             >
               Size: {s}
               <button onClick={() => setSelectedSizes(selectedSizes.filter((x) => x !== s))}>
-                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700" />
+                <X className="w-3 h-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200" />
               </button>
             </span>
           ))}
 
           <button
             onClick={clearAllFilters}
-            className="text-xs font-semibold text-rose-600 hover:underline ml-2"
+            className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline ml-2"
           >
             Clear all
           </button>
